@@ -1,0 +1,27 @@
+{
+  "name": "backtest-lab",
+  "displayName": "Backtest Lab",
+  "version": "1.0.0",
+  "description": "Claude Code skills for Python backtesting as it stands in late 2026: choosing between backtesting.py, vectorbt, backtrader, NautilusTrader and LEAN (versions, licences, fill timing), framework guides verified by running them, realistic trading costs with US regulatory fees and market impact, and metrics computed consistently across frameworks.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-backtesting-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-backtesting-skills",
+  "license": "MIT",
+  "keywords": [
+    "backtesting",
+    "backtesting-py",
+    "vectorbt",
+    "backtrader",
+    "nautilustrader",
+    "quantconnect",
+    "algorithmic-trading",
+    "quant",
+    "sharpe-ratio",
+    "transaction-costs",
+    "claude-code-skills"
+  ]
+}

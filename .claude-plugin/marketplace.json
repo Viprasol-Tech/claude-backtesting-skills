@@ -1,0 +1,25 @@
+{
+  "name": "claude-backtesting-skills",
+  "description": "Free Claude Code skills for trustworthy Python backtests: choosing and porting between backtesting.py, vectorbt, backtrader and NautilusTrader, realistic trading costs, and metrics computed one consistent way.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "backtest-lab",
+      "source": "./plugins/backtest-lab",
+      "description": "7 skills: framework-choice, backtesting-py, vectorbt, backtrader, nautilus-trader, trading-costs and backtest-metrics, with a tested cost model and a cross-framework metrics tool.",
+      "category": "development",
+      "tags": [
+        "backtesting",
+        "vectorbt",
+        "backtrader",
+        "nautilustrader",
+        "backtesting-py",
+        "quant",
+        "trading"
+      ]
+    }
+  ]
+}
