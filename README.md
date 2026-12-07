@@ -133,6 +133,7 @@ Corrections that name the framework version and link its source or docs are
 the most valuable contribution: defaults change between releases. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py`
 before opening a PR. More free Claude Code packs from Viprasol:
+[claude-whatsapp-business-skills](https://github.com/Viprasol-Tech/claude-whatsapp-business-skills) ·
 [claude-telegram-bot-skills](https://github.com/Viprasol-Tech/claude-telegram-bot-skills) ·
 [claude-broker-api-skills](https://github.com/Viprasol-Tech/claude-broker-api-skills) ·
 [claude-trading-skills](https://github.com/Viprasol-Tech/claude-trading-skills) ·
