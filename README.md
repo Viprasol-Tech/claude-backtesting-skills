@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Backtesting Skills: Claude Code skills for Python backtests you can trust." width="100%">
 
-### Claude Code skills for Python backtests you can trust
+# Claude Backtesting Skills: backtesting.py, vectorbt, backtrader, NautilusTrader
+
+Claude Code skills for Python backtests you can trust.
 
 **backtesting.py · vectorbt · backtrader · NautilusTrader · realistic costs · consistent metrics**<br>
 Same strategy, three libraries, three different results. This pack shows you why and fixes it.
@@ -13,7 +15,7 @@ Same strategy, three libraries, three different results. This pack shows you why
 [![Skills](https://img.shields.io/badge/skills-7-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-backtesting-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-backtesting-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -65,7 +67,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-backtesting-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -106,6 +116,30 @@ gross 12.00% -> net -15.00%  (costs eat the edge)
 
 `cost_model.py trade` breaks one round trip into commission, half-spread,
 slippage, square-root market impact, SEC and FINRA fees and carry.
+
+## ❓ Questions people ask
+
+### Why does vectorbt raise Index frequency is None when I compute Sharpe?
+
+As of November 2026, vectorbt infers `freq` from the index. Without it, Sharpe and related stats raise "Index frequency is None". A business-day (`B`) index raises "non-fixed frequency" instead. The fix is to pass `freq="1D"`.
+[More on this](plugins/backtest-lab/skills/vectorbt/SKILL.md)
+
+### Why do my results change when I port a strategy from backtesting.py to vectorbt?
+
+vectorbt `from_signals` fills at the same bar's close by default (`price=np.inf`), while backtesting.py fills market orders at the next bar's open. Porting without a shift silently adds look-ahead. Shift signals one bar with `entries.vbt.fshift(1)` and use `price=-np.inf`, which fills at the open.
+[More on this](plugins/backtest-lab/skills/framework-choice/SKILL.md)
+
+### Why is my backtrader Sharpe ratio negative or meaningless?
+
+The backtrader `SharpeRatio` analyzer defaults to `timeframe=Years`, `annualize=False` and `riskfreerate=0.01`, so it computes Sharpe from yearly returns. With one or two years of data that number is meaningless. A test run gave -1.33 from yearly returns and -0.66 from daily returns. Pass `timeframe=bt.TimeFrame.Days, annualize=True` and an explicit risk-free rate.
+[More on this](plugins/backtest-lab/skills/backtrader/SKILL.md)
+
+### What SEC Section 31 and FINRA TAF fees should a backtest charge on US equity sells?
+
+As of November 2026, SEC Section 31 is $20.60 per $1M of sales, from 4 Apr 2026. FINRA TAF is $0.000195 per share, max $9.79 per trade, but TAF is paused for trades from 1 Oct to 31 Dec 2026.
+[More on this](plugins/backtest-lab/skills/trading-costs/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
